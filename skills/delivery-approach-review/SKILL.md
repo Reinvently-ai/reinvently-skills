@@ -1,14 +1,14 @@
 ---
 name: delivery-approach-review
-description: Use Git history to reconstruct a project's delivery workflow, rate how efficiently changes move through it over time and prioritise improvements. Use for workflow reviews, bottlenecks, rework, release trends and questions about spec-driven delivery, batching or team effort.
+description: Trace repeated work per feature through Git history and assess whether specification-first batching is associated with fewer corrections. Use for reviews of delivery efficiency, rework, iteration counts, first-pass success, churn, stability and workflow improvements over time.
 license: MIT
 ---
 
 # Delivery approach review
 
-Answer three questions for the engineering lead. How does work actually move through this project? Where has delivery become faster, slower or less reliable? What should the team change first?
+Answer two questions first. How much work did the team repeat to deliver each feature? Did comparable features need fewer corrections when the team agreed concrete requirements up front and deliberately delivered related features together?
 
-Start with Git alone. Rate the flow of comparable changes through integration and subsequent corrections. Keep that judgement separate from productivity per person-hour. Missing timesheets do not prevent a workflow review.
+Start with Git. Count confirmed correction cycles per feature and show what had to be redone. Use throughput and integration speed as context. Keep recorded labour savings separate from observed changes in rework.
 
 ## Boundaries
 
@@ -19,26 +19,39 @@ Start with Git alone. Rate the flow of comparable changes through integration an
 ## Review
 
 1. Use [history and evidence](references/history.md) to identify the integration branch, select comparable periods, reconcile commits and group work. Read diffs and tests before classifying changes. If history is unavailable, use supplied records and explain which conclusions remain open.
-2. Follow [workflow and ratings](references/workflow.md). Reconstruct the usual path and exceptions, measure each period, rate changes against the previous period and check the longer trend. Look for recurring costs across the workflow, including steps that got better.
-3. Trace requirements and verification as possible explanations. Explore other causes such as work mix, release policy and evidence access. Only claim a shift in practice when comparable examples repeatedly support it.
-4. For questions about labour efficiency, prompting, specification costs, batching or trials, also use [effort and trial design](references/efficiency.md). Compare specification and prompting time in every labour analysis. Leave the labour index unrated without recorded hours. For effort-only requests without history use the effort tables alone.
+2. Follow [workflow and ratings](references/workflow.md) to trace each feature from initial implementation through review, integration and follow-up. Separate confirmed corrections from new scope, exploration and ordinary implementation.
+3. Always apply the [comparison groups](references/efficiency.md#define-comparable-work) and test whether specification-first batching appears to reduce rework. Compare similar features within periods as well as over time. Report what remains unknown even when only Git is available.
+4. For questions about labour efficiency, prompting, costs or trials, also apply the remaining [effort and trial guidance](references/efficiency.md). Compare specification and prompting time in every labour analysis. Leave the labour index unrated without recorded hours. For effort-only requests without history use the effort tables alone.
 
 ## Inline report
 
-Open with a dated **workflow efficiency verdict**, confidence and the main supporting change in numbers. State the biggest limitation. Describe the observed path through the project, its frequency and where it changed. Label inferred steps and gaps.
+Open with two dated findings and confidence. When only relative timing is established, label the period undated and avoid calendar trends. Quantify **repeated work per feature** and its trend, then state whether **specification-first batching** appears to reduce it, against which alternatives and by how much. Give the strongest counterexample and the main limitation. If evidence is missing, identify the records needed to resolve the question.
 
-| Period and work type | Changes / week | Median time to integrate (n) | Corrected within 14 days / eligible | Recorded passes / reviewed | Rating vs previous |
+| Feature and period | Prior example and batch evidence | What had to be redone and why | Correction cycles before / after integration | Corrected lines / original | Time to stability | Refs |
+|---|---|---|---|---|---|---|
+
+| Period and approach | Eligible / reviewed features | Independent delivery cycles | Correction cycles / feature | Features needing correction / eligible | Difference vs comparator |
 |---|---|---|---|---|---|
+
+Include features with zero corrections and those with incomplete evidence. Label the stages observed in each comparison. Keep unknown approaches separate. Show the arithmetic and the effect of removing individual batches.
+
+### Supporting workflow measures
+
+| Period and work type | Changes / week | Median time to integrate (n) | Corrected within 14 days / eligible | Recorded passes / reviewed | Rework trend vs previous |
+|---|---|---|---|---|---|
+
+| Period | Rework ratio | Code churn | First-pass success | Median iteration count | Median time to stability |
+|---|---|---|---|---|---|
+
+| Period and type | Reviewed / eligible | Prior specification | Together | Later | Timing unknown | Verified | Check present, result unknown |
+|---|---|---|---|---|---|---|---|
+
+Show line counts for rework and churn, feature counts for first-pass success and sample sizes for all medians. State the observation window and distinguish unknowns from zero. The four timing counts must sum to reviewed. Verification overlaps timing. Distinguish partial results, failures and exploration.
 
 Show absolute counts, durations, deltas and denominators. Identify the baseline and any provisional periods. Explain conflicting signals and show the strongest counterexample. Include a dated trace from each period where possible, linking commits, paths, relevant decisions and check results.
 
-**Prioritise improvements** by frequency, impact and confidence. For each, show the affected changes, evidence, likely mechanism, practical action and how to tell whether it worked. Preserve effective practices. Avoid filling a quota when evidence is sparse.
+**Prioritise improvements** by repeated work, impact and confidence. Identify which corrections an earlier example or shared review could plausibly have prevented and which would likely have remained. For each, show the affected changes, evidence, likely mechanism, practical action and how to tell whether it worked. Preserve effective practices. Avoid filling a quota when evidence is sparse.
 
-Include a compact evidence appendix with branch, resolved refs, dates, timezone, history limits, source coverage, dated inventory, exclusions, sampling and reconciled daily totals. Include a brief trace per reviewed change. For spec-driven delivery comparisons also show this breakdown.
-
-| Period and type | Reviewed / eligible | Prior | Together | Later | Timing unknown | Verified | Check present, result unknown |
-|---|---|---|---|---|---|---|---|
-
-The four timing counts must sum to reviewed. Verification overlaps timing. Distinguish partial results, failures and exploration. Include effort tables when applicable.
+Include a compact evidence appendix with branch, resolved refs, dates, timezone, history limits, source coverage, dated inventory, exclusions, sampling and reconciled daily totals. For each feature show the original implementation, integration, specification timing, correction cycles and last correction with dates and refs. Include effort tables when applicable.
 
 Close with **one experiment** tied to the highest-value opportunity. Name the change, baseline, success measure and denominator, a quality safeguard and when to revisit it.

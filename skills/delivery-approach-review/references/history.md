@@ -22,7 +22,7 @@ Group the first list by day, including zero days within the window, and check th
 
 ## Choose changes before judging them
 
-Build an inventory with stable ID, integration date, type (feature, incident, maintenance), area, size, risk, related refs and inclusion decision. Split unrelated work even within one merge. Group implementation, follow-ups, fixes and merges for the same change once. Assign it to first integration of the working change on the target and link later repairs back to it. Track stages that cross windows. Keep integration, release and acceptance dates distinct.
+Build an inventory with stable ID, integration date, type (feature, incident, maintenance), area, size, risk, related refs and inclusion decision. Split unrelated work even within one merge. Group implementation, follow-ups, fixes and merges for the same change once. Assign it to first integration of the implementation, even if defective, on the target and link later repairs back to it. Track stages that cross windows. Keep integration, release and acceptance dates distinct.
 
 Review all eligible changes when practical. Otherwise publish the dated inventory by type and period, exclusions with reasons and reviewed/eligible counts and percentages. Set the same sample cap per type per period before reading results. Sort by date then ID. For n eligible and k = min(cap, n), take zero-based positions floor((i + 0.5) × n / k) for i from 0 through k − 1. Skip empty strata. Compare like types, risk, area and size. Keep unknowns in the sample.
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Delivery Approach Review"
-  short_description: "Rate workflow trends and find improvements from Git history"
-  default_prompt: "Use $delivery-approach-review to reconstruct our workflow from Git history, rate how delivery efficiency has changed and prioritise improvements."
+  short_description: "Compare feature rework with specification-first batching"
+  default_prompt: "Use $delivery-approach-review to show what work was repeated for each feature and whether specification-first batching appears to reduce it."
