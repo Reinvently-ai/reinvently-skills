@@ -16,6 +16,14 @@ Replace brackets with evidence. Use Unknown for unavailable values and give the 
 | Maintainability | | |
 | Dependencies | | |
 | CI/CD | | |
+| Well-Architected | | |
+
+## Well-Architected review
+
+[State workload, environment, framework and critical paths traced. Include one row per applicable pillar per workload. Distinguish declared settings from observed operation. For focused reviews outside architecture, mark this section out of scope.]
+
+| Workload and pillar | Status | Evidence and finding IDs | Unknowns and next verification |
+|---|---|---|---|
 
 ## Measured results
 

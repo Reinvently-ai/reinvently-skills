@@ -4,7 +4,7 @@ Agent skills published alongside [Reinvently](https://reinvently.co.uk) research
 
 | Skill | What it does | Write-up |
 |---|---|---|
-| [app-healthcheck](skills/app-healthcheck/SKILL.md) | Reviews test confidence, access-control testing, maintainability, dependencies and CI/CD. Prioritises improvements and compares earlier results. | [Assessment criteria](skills/app-healthcheck/references/assessment-criteria.md) |
+| [app-healthcheck](skills/app-healthcheck/SKILL.md) | Reviews test confidence, access-control testing, maintainability, dependencies, CI/CD and architecture. Prioritises improvements and compares earlier results. | [Assessment criteria](skills/app-healthcheck/references/assessment-criteria.md) |
 | [vet-agent-skill](skills/vet-agent-skill/SKILL.md) | Reviews a third-party agent skill for security risks before you install it. Read-only: it never runs the skill under review. | [How to vet an AI agent skill before you install it](https://reinvently.co.uk/blog/how-to-vet-ai-agent-skill/) |
 
 ## Install
@@ -36,12 +36,17 @@ Open the application repository and ask for a review. In Claude Code use `/app-h
 $app-healthcheck
 $app-healthcheck Run a full application health check.
 $app-healthcheck Focus on test coverage and permissions.
+$app-healthcheck Run a Well-Architected review of the application and infrastructure code.
 $app-healthcheck Compare against last week's report in reports/previous.md.
 $app-healthcheck Perform a static review without executing tests.
 $app-healthcheck Work offline using only the bundled checks.
 ```
 
 Full reviews can execute project tests in isolation. Use static mode for untrusted code. No other skills are required. Missing tools leave measurements unknown. The [Markdown report](skills/app-healthcheck/references/report-template.md) separates measured coverage from evidence that tests catch regressions.
+
+### Well-Architected checks
+
+Full reviews assess operational excellence, security, reliability, performance efficiency and cost optimisation. AWS and provider-neutral reviews also assess sustainability. The report rates each pillar using repository evidence and flags unknowns. The bundled checks work offline without cloud credentials.
 
 ### Use of external skills
 
