@@ -66,6 +66,7 @@ Run this in a project with Git history. The review shows what the team had to re
 ```text
 $delivery-approach-review
 $delivery-approach-review Did agreeing examples before batching features reduce repeated work?
+$delivery-approach-review Use our work logs to show total team hours per feature and how much went to corrections.
 $delivery-approach-review How has our workflow changed over the last six months? Where could we improve?
 $delivery-approach-review Compare the last three releases. Are we integrating changes faster without more rework?
 $delivery-approach-review Did our team shift from exploration towards spec-driven delivery?
@@ -74,7 +75,9 @@ $delivery-approach-review Use the attached effort and acceptance records to comp
 
 The main measure is confirmed correction cycles per feature. When Git hides pre-merge work, the review compares only the visible follow-up. It reports throughput and integration time alongside six supporting measures. **Rework ratio** tracks how much original code needed correction. **Code churn** includes other rewrites and removals too. **First-pass success**, **iteration count** and **time to stability** show how often features need follow-up and how long corrections take. **Specification timing** shows whether concrete requirements came first.
 
-The default follow-up window is 14 days after integration. Git alone can support a workflow rating. Tickets, reviews and CI results can clarify causes. The review ranks opportunities and proposes one measurable experiment. The optional [labour efficiency comparison](skills/delivery-approach-review/references/efficiency.md) needs recorded effort to calculate stable outcomes per person-hour.
+Each feature row includes [total team hours](skills/delivery-approach-review/references/efficiency.md#total-team-hours-per-feature) and the hours spent correcting it. The review uses recorded effort from planning through the follow-up window, normally 14 days after integration. Partial logs give a lower bound. Git alone can support a workflow rating but leaves labour hours unknown.
+
+The review ranks opportunities and proposes one measurable experiment. The optional [labour efficiency comparison](skills/delivery-approach-review/references/efficiency.md) uses recorded effort to calculate stable outcomes per person-hour.
 
 ## vet-agent-skill
 

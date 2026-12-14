@@ -24,6 +24,17 @@ Use time records for human effort and linked agent sessions for prompt turns and
 
 Assign each active minute once. Keep separate totals for planning and setup, writing or reviewing acceptance examples, initial implementation prompts, corrective prompts for missed requirements, prompts requesting new scope, other implementation, review, verification and repairs. Twenty minutes drafting criteria in chat belong entirely to specification. Split mixed activities only with evidence. Separate unattended agent runtime. If the total is reliable but the split is unknown, rate total effort and leave affected activity comparisons unknown.
 
+## Total team hours per feature
+
+Link the records above to each feature ID, including work before the first commit. Use the same follow-up as the rework review (default 14 days after integration). Include earlier work across period boundaries and report later repairs separately. For unfinished features show hours to date and the cutoff. If the labour index uses an acceptance-based window, recalculate for that window and label both dates.
+
+**Total person-hours** = (direct active team minutes + documented share of shared team minutes) / 60. Include planning, specification, prompting, implementation, unsuccessful attempts, review, testing and corrections. Sum across contributors before rounding. Exclude waiting and unattended runtime. Two reviewers working together for 30 minutes contribute one person-hour.
+
+- Show corrective prompting, fixes, repeat review and retesting attributable to corrections as a subset of the total. If only the total is known, leave the correction split unknown.
+- Use recorded allocations for shared setup, review and repairs. If no split is documented, show the shared hours once at batch level and each affected feature's known direct hours as a lower bound. Never assign the batch average as an observed feature total.
+- Label partial records “at least X h” and state what is missing. With no recorded effort report “Unknown”. Use zero only when confirmed. Compare totals only across features with complete, comparable coverage.
+- Reconcile feature hours plus unallocated effort to the deduplicated team time for the same scope and window. Report discrepancies before comparing approaches.
+
 ## Rate each approach within each comparable group
 
 Use a common cutoff and follow-up horizon, default 14 days from first acceptance. Substitute the agreed horizon throughout. Verify the records cover the full window before treating silence as no known regression. Give each approach equivalent time to deliver and observe outcomes. Flag unfinished work, late acceptance and incomplete observation. Treat comparisons with immature cohorts as provisional. Do not count them as stable or declare a winner while follow-up could change it.

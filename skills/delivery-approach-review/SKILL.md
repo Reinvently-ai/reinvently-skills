@@ -1,6 +1,6 @@
 ---
 name: delivery-approach-review
-description: Trace repeated work per feature through Git history and assess whether specification-first batching is associated with fewer corrections. Use for reviews of delivery efficiency, rework, iteration counts, first-pass success, churn, stability and workflow improvements over time.
+description: Trace repeated work through Git history, measure total team hours per feature from time records and assess whether specification-first batching is associated with fewer corrections. Use for reviews of delivery efficiency, rework, iteration counts, first-pass success, churn, stability and workflow improvements over time.
 license: MIT
 ---
 
@@ -21,14 +21,17 @@ Start with Git. Count confirmed correction cycles per feature and show what had 
 1. Use [history and evidence](references/history.md) to identify the integration branch, select comparable periods, reconcile commits and group work. Read diffs and tests before classifying changes. If history is unavailable, use supplied records and explain which conclusions remain open.
 2. Follow [workflow and ratings](references/workflow.md) to trace each feature from initial implementation through review, integration and follow-up. Separate confirmed corrections from new scope, exploration and ordinary implementation.
 3. Always apply the [comparison groups](references/efficiency.md#define-comparable-work) and test whether specification-first batching appears to reduce rework. Compare similar features within periods as well as over time. Report what remains unknown even when only Git is available.
-4. For questions about labour efficiency, prompting, costs or trials, also apply the remaining [effort and trial guidance](references/efficiency.md). Compare specification and prompting time in every labour analysis. Leave the labour index unrated without recorded hours. For effort-only requests without history use the effort tables alone.
+4. Always report [total team hours per feature](references/efficiency.md#total-team-hours-per-feature) from available work logs. Show how much of that time went to corrections where recorded. Git timestamps alone leave person-hours unknown.
+5. For questions about labour efficiency, prompting, costs or trials, also apply the remaining [effort and trial guidance](references/efficiency.md). Compare specification and prompting time in every labour analysis. Leave the labour index unrated without recorded hours. For effort-only requests without history retain the feature hours and omit unavailable Git measures.
 
 ## Inline report
 
 Open with two dated findings and confidence. When only relative timing is established, label the period undated and avoid calendar trends. Quantify **repeated work per feature** and its trend, then state whether **specification-first batching** appears to reduce it, against which alternatives and by how much. Give the strongest counterexample and the main limitation. If evidence is missing, identify the records needed to resolve the question.
 
-| Feature and period | Prior example and batch evidence | What had to be redone and why | Correction cycles before / after integration | Corrected lines / original | Time to stability | Refs |
-|---|---|---|---|---|---|---|
+| Feature and period | Total person-hours | Of which correction hours | Prior example and batch evidence | What had to be redone and why | Correction cycles before / after integration | Corrected lines / original | Time to stability | Refs |
+|---|---|---|---|---|---|---|---|---|
+
+State the effort cutoff and cite time sources. Show how many features have complete hours per approach. Where coverage permits, check whether fewer correction cycles also meant fewer total hours after planning, review and repairs.
 
 | Period and approach | Eligible / reviewed features | Independent delivery cycles | Correction cycles / feature | Features needing correction / eligible | Difference vs comparator |
 |---|---|---|---|---|---|
