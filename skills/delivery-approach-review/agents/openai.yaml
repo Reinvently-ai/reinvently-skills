@@ -1,4 +1,4 @@
 interface:
   display_name: "Delivery Approach Review"
-  short_description: "Trace requirements, verification and delivery efficiency"
-  default_prompt: "Use $delivery-approach-review to compare the last two releases, trace when behaviour was agreed and checked, and suggest one workflow experiment."
+  short_description: "Rate workflow trends and find improvements from Git history"
+  default_prompt: "Use $delivery-approach-review to reconstruct our workflow from Git history, rate how delivery efficiency has changed and prioritise improvements."

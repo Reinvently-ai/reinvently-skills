@@ -5,7 +5,7 @@ Agent skills published alongside [Reinvently](https://reinvently.co.uk) research
 | Skill | What it does | Write-up |
 |---|---|---|
 | [app-healthcheck](skills/app-healthcheck/SKILL.md) | Reviews test confidence, access-control testing, maintainability, dependencies, CI/CD and architecture. Prioritises improvements and compares earlier results. | [Assessment criteria](skills/app-healthcheck/references/assessment-criteria.md) |
-| [delivery-approach-review](skills/delivery-approach-review/SKILL.md) | Compares when teams agreed on behaviour, how they checked it and whether specification or batching saved effort. | [Review method](skills/delivery-approach-review/references/history.md) |
+| [delivery-approach-review](skills/delivery-approach-review/SKILL.md) | Reconstructs a project’s workflow from Git, rates delivery efficiency over time and prioritises improvements. | [Workflow ratings](skills/delivery-approach-review/references/workflow.md) |
 | [vet-agent-skill](skills/vet-agent-skill/SKILL.md) | Reviews a third-party agent skill for security risks before you install it. Read-only: it never runs the skill under review. | [How to vet an AI agent skill before you install it](https://reinvently.co.uk/blog/how-to-vet-ai-agent-skill/) |
 
 ## Install
@@ -61,15 +61,17 @@ For weekly reviews, keep dated reports privately and supply the previous report 
 
 ## delivery-approach-review
 
-Ask the agent to follow changes across two releases or comparable periods on the same branch. In Claude Code use `/delivery-approach-review`.
+Run this in a project with Git history. The review traces how changes reach the integration branch, where they slow down and which ones need correction. In Claude Code use `/delivery-approach-review`.
 
 ```text
-$delivery-approach-review Compare the last two releases. What guided implementation and what was verified?
+$delivery-approach-review
+$delivery-approach-review How has our workflow changed over the last six months? Where could we improve?
+$delivery-approach-review Compare the last three releases. Are we integrating changes faster without more rework?
 $delivery-approach-review Did our team shift from exploration towards spec-driven delivery?
 $delivery-approach-review Use the attached effort and acceptance records to compare planned batches with separate delivery.
 ```
 
-Git can show when a test appeared. A linked run can show whether it passed. Supply dated ticket revisions, reviews and CI results when available. The review ends with one workflow experiment. The [efficiency comparison](skills/delivery-approach-review/references/efficiency.md) requires recorded team effort to rate stable outcomes per hour.
+The review compares changes per week, visible time to integration and corrections within 14 days. It explains the trend, ranks opportunities and proposes one measurable experiment. Git alone can support a workflow rating. Tickets, reviews and CI results can clarify causes. The optional [labour efficiency comparison](skills/delivery-approach-review/references/efficiency.md) needs recorded effort to calculate stable outcomes per person-hour.
 
 ## vet-agent-skill
 

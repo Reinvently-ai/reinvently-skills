@@ -22,7 +22,7 @@ Group the first list by day, including zero days within the window, and check th
 
 ## Choose changes before judging them
 
-Build an inventory with stable ID, integration date, type (feature, incident, maintenance), area, size, risk, related refs and inclusion decision. Split unrelated work even within one merge. Group implementation, follow-ups, fixes and merges for the same change once. Assign it to first delivery on the target and link later repairs back to it. Track stages that cross windows. Distinguish the delivery date from evidence of acceptance.
+Build an inventory with stable ID, integration date, type (feature, incident, maintenance), area, size, risk, related refs and inclusion decision. Split unrelated work even within one merge. Group implementation, follow-ups, fixes and merges for the same change once. Assign it to first integration of the working change on the target and link later repairs back to it. Track stages that cross windows. Keep integration, release and acceptance dates distinct.
 
 Review all eligible changes when practical. Otherwise publish the dated inventory by type and period, exclusions with reasons and reviewed/eligible counts and percentages. Set the same sample cap per type per period before reading results. Sort by date then ID. For n eligible and k = min(cap, n), take zero-based positions floor((i + 0.5) × n / k) for i from 0 through k − 1. Skip empty strata. Compare like types, risk, area and size. Keep unknowns in the sample.
 
@@ -43,11 +43,11 @@ If a migration predates the spec, date that step separately from subsequent impl
 
 For verification match each expected behaviour to an assertion, review decision or manual check. Record check present, result, date and tested revision separately. Count verified only for a recorded pass or explicit confirmation covering the defining behaviour on the relevant revision. Generic acceptance alone cannot establish that all criteria were checked. If only one of two required bounds was tested, credit that example and mark the change partially verified. A test file, green unrelated job or merge alone cannot establish a pass. Preserve failures and later reruns.
 
-## Rework with Git alone
+## Confirm corrections
 
 Treat likely fixes, reversions and repeated edits as leads. Compare actual code and test hunks against agreed behaviour and acceptance evidence. Check cherry-picks and backports even when release notes change. Compare patches restricted to relevant paths and confirm semantic equivalence before counting one correction across branches. Separate new scope, incident response and corrections to existing requirements.
 
-For accepted outcomes with complete follow-up (default 14 days), give confirmed distinct correction events / eligible outcomes and the share of outcomes with any correction. Establish coverage through the end of the window from the dated record export, source coverage or explicit confirmation. Silence after the last commit alone cannot establish follow-up. List unresolved classifications, missing acceptance dates and incomplete follow-up separately. Without an eligible denominator show confirmed events only. Commit gaps, counts and correction cycles cannot measure labour.
+For the Git workflow rating anchor follow-up at integration. When acceptance records exist, separately measure corrections after acceptance. For each anchor with complete follow-up (default 14 days), give confirmed distinct correction events / eligible changes and the share of changes with any correction. Establish coverage through the end of the window from the dated record export, source coverage or explicit confirmation. Silence after the last commit alone cannot establish follow-up. List unresolved classifications, missing dates and incomplete follow-up separately. Without an eligible denominator show confirmed events only. Commit gaps, counts and correction cycles cannot measure labour.
 
 ## Challenge the comparison
 
