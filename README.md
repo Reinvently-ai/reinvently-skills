@@ -38,9 +38,18 @@ $app-healthcheck Run a full application health check.
 $app-healthcheck Focus on test coverage and permissions.
 $app-healthcheck Compare against last week's report in reports/previous.md.
 $app-healthcheck Perform a static review without executing tests.
+$app-healthcheck Work offline using only the bundled checks.
 ```
 
 Full reviews can execute project tests in isolation. Use static mode for untrusted code. No other skills are required. Missing tools leave measurements unknown. The [Markdown report](skills/app-healthcheck/references/report-template.md) separates measured coverage from evidence that tests catch regressions.
+
+### Use of external skills
+
+By default the agent checks the public [Awesome Copilot catalogue](https://github.com/github/awesome-copilot/tree/main/skills) when available. It matches skills locally without sending application details. If a skill adds a useful check, the agent explains the proposed steps and risks and asks for your approval for that specific revision and run. Approved skills run within the original review limits without permanent installation.
+
+If you decline or cannot respond, the bundled review continues. Unattended reports list proposals for your review. Request an offline review to skip catalogue access entirely.
+
+### Recurring reviews
 
 For weekly reviews, keep dated reports privately and supply the previous report with the same scope and test settings. The skill returns its report inline unless asked to save it. See [licence and attribution](skills/app-healthcheck/LICENSE).
 

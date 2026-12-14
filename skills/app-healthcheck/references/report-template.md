@@ -61,6 +61,10 @@ Group by finding ID. Include a verifiable completion condition and any dependenc
 
 Use the requested baseline or latest earlier matching report. Compare like suites, metric definitions, instrumentation, selectors, exclusions and rating rules. Show denominator changes. Subtract previous from current using percentage points for rates and signed differences for counts. Mark missing or incompatible pairs Unknown with a reason. Compare open, new and resolved IDs separately. Unreviewed items remain unverified. Without a baseline state that this run establishes one.
 
+## External skills
+
+[Record catalogue availability and any useful candidates. Include pinned link, added check, approval decision, steps actually used and related evidence IDs. Include pending approval questions with scope and risks. Identify changes in method that affect comparisons.]
+
 ## Limits and next checks
 
 [List components surveyed versus deeply reviewed, missing tools, stale evidence, uncertainties and the smallest next check for each material unknown.]
