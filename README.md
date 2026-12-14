@@ -4,18 +4,59 @@ Agent skills published alongside [Reinvently](https://reinvently.co.uk) research
 
 | Skill | What it does | Write-up |
 |---|---|---|
+| [app-healthcheck](skills/app-healthcheck/SKILL.md) | Reviews test confidence, access-control testing, maintainability, dependencies, CI/CD and architecture. Prioritises improvements and compares earlier results. | [Assessment criteria](skills/app-healthcheck/references/assessment-criteria.md) |
 | [vet-agent-skill](skills/vet-agent-skill/SKILL.md) | Reviews a third-party agent skill for security risks before you install it. Read-only: it never runs the skill under review. | [How to vet an AI agent skill before you install it](https://reinvently.co.uk/blog/how-to-vet-ai-agent-skill/) |
 
 ## Install
 
-Read the `SKILL.md` first. Then copy the skill folder into your agent's skills directory. For Claude Code:
+Clone the repository and review the entire folder of the skill you want. Record the commit you reviewed.
 
 ```bash
-git clone --depth 1 https://github.com/ed-is-ai/reinvently-skills.git
-cp -r reinvently-skills/skills/vet-agent-skill ~/.claude/skills/
+git clone --depth 1 https://github.com/Reinvently-ai/reinvently-skills.git
+git -C reinvently-skills rev-parse HEAD
 ```
 
-Pin to the commit you reviewed, and review the diff before updating.
+Choose `app-healthcheck` or `vet-agent-skill`. Set the destination for your agent before copying.
+
+```bash
+skill=app-healthcheck
+dest="$HOME/.agents/skills"  # Codex
+# dest="$HOME/.claude/skills"  # Uncomment for Claude Code
+mkdir -p "$dest"
+cp -R "reinvently-skills/skills/$skill" "$dest/"
+```
+
+For other Agent Skills clients, copy the whole folder into the client's skills directory. Review the diff before updating.
+
+## app-healthcheck
+
+Open the application repository and ask for a review. In Claude Code use `/app-healthcheck` in place of `$app-healthcheck`.
+
+```text
+$app-healthcheck
+$app-healthcheck Run a full application health check.
+$app-healthcheck Focus on test coverage and permissions.
+$app-healthcheck Run a Well-Architected review of the application and infrastructure code.
+$app-healthcheck Compare against last week's report in reports/previous.md.
+$app-healthcheck Perform a static review without executing tests.
+$app-healthcheck Work offline using only the bundled checks.
+```
+
+Full reviews can execute project tests in isolation. Use static mode for untrusted code. No other skills are required. Missing tools leave measurements unknown. The [Markdown report](skills/app-healthcheck/references/report-template.md) separates measured coverage from evidence that tests catch regressions.
+
+### Well-Architected checks
+
+Full reviews assess operational excellence, security, reliability, performance efficiency and cost optimisation. AWS and provider-neutral reviews also assess sustainability. The report rates each pillar using repository evidence and flags unknowns. The bundled checks work offline without cloud credentials.
+
+### Use of external skills
+
+By default the agent checks the public [Awesome Copilot catalogue](https://github.com/github/awesome-copilot/tree/main/skills) when available. It matches skills locally without sending application details. If a skill adds a useful check, the agent explains the proposed steps and risks and asks for your approval for that specific revision and run. Approved skills run within the original review limits without permanent installation.
+
+If you decline or cannot respond, the bundled review continues. Unattended reports list proposals for your review. Request an offline review to skip catalogue access entirely.
+
+### Recurring reviews
+
+For weekly reviews, keep dated reports privately and supply the previous report with the same scope and test settings. The skill returns its report inline unless asked to save it. See [licence and attribution](skills/app-healthcheck/LICENSE).
 
 ## vet-agent-skill
 
