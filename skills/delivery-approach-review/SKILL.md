@@ -1,6 +1,6 @@
 ---
 name: delivery-approach-review
-description: Trace repeated work through Git history, measure total team hours per feature from time records and assess whether specification-first batching is associated with fewer corrections. Use for reviews of delivery efficiency, rework, iteration counts, first-pass success, churn, stability and workflow improvements over time.
+description: Assess rework per feature and specification-first batching from Git history, local AI agent sessions and effort or usage records. Use for delivery trends, prompting, retries, AI attribution, human intervention, hours, costs, ROI and privacy-preserving metrics exports.
 license: MIT
 ---
 
@@ -8,7 +8,17 @@ license: MIT
 
 Answer two questions first. How much work did the team repeat to deliver each feature? Did comparable features need fewer corrections when the team agreed concrete requirements up front and deliberately delivered related features together?
 
-Start with Git. Count confirmed correction cycles per feature and show what had to be redone. Use throughput and integration speed as context. Keep recorded labour savings separate from observed changes in rework.
+Count confirmed correction cycles per feature and show what had to be redone. Use throughput and integration speed as context. Keep recorded labour savings separate from observed changes in rework.
+
+## Evidence levels
+
+Before reading records, follow the [local evidence and privacy rules](references/evidence.md). Keep raw conversations and sensitive code on the developer's machine. Use only authorised sources. If a remote model would receive private content, work from locally derived metrics instead.
+
+1. **Git** — trace implementation, churn, corrections, stability and explicit AI attribution.
+2. **Agent history** — link original requests, acceptance examples, requested batches, repair prompts, clarifications and redirections to actual changes.
+3. **Economics** — reconcile recorded token use, charges and team effort. Calculate per-feature costs and ROI where supported.
+
+Use available levels independently. For a requested [local metrics export](references/export.md), use the bundled aggregate exporter. Never upload results. For an aggregate-only review skip unavailable feature traces and report only supported comparisons.
 
 ## Boundaries
 
@@ -26,7 +36,12 @@ Start with Git. Count confirmed correction cycles per feature and show what had 
 
 ## Inline report
 
-Open with two dated findings and confidence. When only relative timing is established, label the period undated and avoid calendar trends. Quantify **repeated work per feature** and its trend, then state whether **specification-first batching** appears to reduce it, against which alternatives and by how much. Give the strongest counterexample and the main limitation. If evidence is missing, identify the records needed to resolve the question.
+Open with two dated findings and confidence. When only relative timing is established, label the period undated and avoid calendar trends. Quantify **repeated work per feature** and its trend, then state whether **specification-first batching** appears to reduce it, against which alternatives and by how much. Give the strongest counterexample and the main limitation. State the evidence levels used, their coverage and what remains unknown.
+
+For local session reviews include this breakdown by approach. Show AI attribution, token totals, charges, cost per feature and any supported ROI alongside it when available.
+
+| Approach | Linked features / reviewed | Requested / planned / delivered batch size | Repair turns / confirmed rounds | Clarifications / redirections / unique interventions | Accepted / verified |
+|---|---|---|---|---|---|
 
 | Feature and period | Total person-hours | Of which correction hours | Prior example and batch evidence | What had to be redone and why | Correction cycles before / after integration | Corrected lines / original | Time to stability | Refs |
 |---|---|---|---|---|---|---|---|---|

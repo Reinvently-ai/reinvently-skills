@@ -61,11 +61,19 @@ For weekly reviews, keep dated reports privately and supply the previous report 
 
 ## delivery-approach-review
 
-Run this in a project with Git history. The review shows what the team had to redo for each feature and how often. It compares related features planned and reviewed together against comparable work delivered separately, with and without prior acceptance examples. In Claude Code use `/delivery-approach-review`.
+The review shows what the team had to redo for each feature and how often. It compares related features planned and reviewed together against comparable work delivered separately, with and without prior acceptance examples. In Claude Code use `/delivery-approach-review`.
+
+| Evidence level | Local sources | What the review can establish |
+|---|---|---|
+| 1. Git | Repository history | Churn, corrections, stability and explicit evidence of AI involvement |
+| 2. Agent history | Selected local sessions | Whether requirements came first, which features were requested together, repair prompts and human intervention |
+| 3. Economics | Usage, billing and work logs | Token consumption, costs, team effort and ROI when a credible comparison exists |
 
 ```text
 $delivery-approach-review
 $delivery-approach-review Did agreeing examples before batching features reduce repeated work?
+$delivery-approach-review Compare repair prompts with actual corrections using the selected local sessions.
+$delivery-approach-review Export grouped metrics locally for review. Do not share the file.
 $delivery-approach-review Use our work logs to show total team hours per feature and how much went to corrections.
 $delivery-approach-review How has our workflow changed over the last six months? Where could we improve?
 $delivery-approach-review Compare the last three releases. Are we integrating changes faster without more rework?
@@ -73,7 +81,9 @@ $delivery-approach-review Did our team shift from exploration towards spec-drive
 $delivery-approach-review Use the attached effort and acceptance records to compare planned batches with separate delivery.
 ```
 
-The main measure is confirmed correction cycles per feature. When Git hides pre-merge work, the review compares only the visible follow-up. It reports throughput and integration time alongside six supporting measures. **Rework ratio** tracks how much original code needed correction. **Code churn** includes other rewrites and removals too. **First-pass success**, **iteration count** and **time to stability** show how often features need follow-up and how long corrections take. **Specification timing** shows whether concrete requirements came first.
+Follow the [local evidence guide](skills/delivery-approach-review/references/evidence.md) before using private records. Keep raw conversations and sensitive code on-device. If using a hosted agent, prepare the [optional Python 3 export](skills/delivery-approach-review/references/export.md) locally from coded counts. It emits ranges for groups of at least five delivery cycles. Review the file before sharing because small teams can still be recognisable.
+
+The main measure is confirmed correction cycles per feature. When Git hides pre-merge work, the review compares only the visible follow-up. It reports throughput and integration time alongside six supporting measures. **Rework ratio** tracks how much original code needed correction. **Code churn** includes other rewrites and removals too. **First-pass success** tracks features without corrective follow-up. **Iteration count** and **time to stability** show how often features need follow-up and how long corrections take. **Specification timing** shows whether concrete requirements came first.
 
 Each feature row includes [total team hours](skills/delivery-approach-review/references/efficiency.md#total-team-hours-per-feature) and the hours spent correcting it. The review uses recorded effort from planning through the follow-up window, normally 14 days after integration. Partial logs give a lower bound. Git alone can support a workflow rating but leaves labour hours unknown.
 
