@@ -1,0 +1,4 @@
+interface:
+  display_name: "Application Health Check"
+  short_description: "Assess test confidence and prioritise engineering risks"
+  default_prompt: "Use $app-healthcheck to assess this repository and prioritise improvements."
