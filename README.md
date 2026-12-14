@@ -5,7 +5,7 @@ Agent skills published alongside [Reinvently](https://reinvently.co.uk) research
 | Skill | What it does | Write-up |
 |---|---|---|
 | [app-healthcheck](skills/app-healthcheck/SKILL.md) | Reviews test confidence, access-control testing, maintainability, dependencies, CI/CD and architecture. Prioritises improvements and compares earlier results. | [Assessment criteria](skills/app-healthcheck/references/assessment-criteria.md) |
-| [delivery-approach-review](skills/delivery-approach-review/SKILL.md) | Reconstructs a project’s workflow from Git, rates delivery efficiency over time and prioritises improvements. | [Workflow ratings](skills/delivery-approach-review/references/workflow.md) |
+| [delivery-approach-review](skills/delivery-approach-review/SKILL.md) | Traces repeated work per feature and checks whether specification-first batching appears to reduce it. | [Workflow ratings](skills/delivery-approach-review/references/workflow.md) |
 | [vet-agent-skill](skills/vet-agent-skill/SKILL.md) | Reviews a third-party agent skill for security risks before you install it. Read-only: it never runs the skill under review. | [How to vet an AI agent skill before you install it](https://reinvently.co.uk/blog/how-to-vet-ai-agent-skill/) |
 
 ## Install
@@ -61,17 +61,23 @@ For weekly reviews, keep dated reports privately and supply the previous report 
 
 ## delivery-approach-review
 
-Run this in a project with Git history. The review traces how changes reach the integration branch, where they slow down and which ones need correction. In Claude Code use `/delivery-approach-review`.
+Run this in a project with Git history. The review shows what the team had to redo for each feature and how often. It compares related features planned and reviewed together against comparable work delivered separately, with and without prior acceptance examples. In Claude Code use `/delivery-approach-review`.
 
 ```text
 $delivery-approach-review
+$delivery-approach-review Did agreeing examples before batching features reduce repeated work?
+$delivery-approach-review Use our work logs to show total team hours per feature and how much went to corrections.
 $delivery-approach-review How has our workflow changed over the last six months? Where could we improve?
 $delivery-approach-review Compare the last three releases. Are we integrating changes faster without more rework?
 $delivery-approach-review Did our team shift from exploration towards spec-driven delivery?
 $delivery-approach-review Use the attached effort and acceptance records to compare planned batches with separate delivery.
 ```
 
-The review compares changes per week, visible time to integration and corrections within 14 days. It explains the trend, ranks opportunities and proposes one measurable experiment. Git alone can support a workflow rating. Tickets, reviews and CI results can clarify causes. The optional [labour efficiency comparison](skills/delivery-approach-review/references/efficiency.md) needs recorded effort to calculate stable outcomes per person-hour.
+The main measure is confirmed correction cycles per feature. When Git hides pre-merge work, the review compares only the visible follow-up. It reports throughput and integration time alongside six supporting measures. **Rework ratio** tracks how much original code needed correction. **Code churn** includes other rewrites and removals too. **First-pass success**, **iteration count** and **time to stability** show how often features need follow-up and how long corrections take. **Specification timing** shows whether concrete requirements came first.
+
+Each feature row includes [total team hours](skills/delivery-approach-review/references/efficiency.md#total-team-hours-per-feature) and the hours spent correcting it. The review uses recorded effort from planning through the follow-up window, normally 14 days after integration. Partial logs give a lower bound. Git alone can support a workflow rating but leaves labour hours unknown.
+
+The review ranks opportunities and proposes one measurable experiment. The optional [labour efficiency comparison](skills/delivery-approach-review/references/efficiency.md) uses recorded effort to calculate stable outcomes per person-hour.
 
 ## vet-agent-skill
 
