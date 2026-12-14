@@ -5,6 +5,7 @@ Agent skills published alongside [Reinvently](https://reinvently.co.uk) research
 | Skill | What it does | Write-up |
 |---|---|---|
 | [app-healthcheck](skills/app-healthcheck/SKILL.md) | Reviews test confidence, access-control testing, maintainability, dependencies, CI/CD and architecture. Prioritises improvements and compares earlier results. | [Assessment criteria](skills/app-healthcheck/references/assessment-criteria.md) |
+| [delivery-approach-review](skills/delivery-approach-review/SKILL.md) | Compares when teams agreed on behaviour, how they checked it and whether specification or batching saved effort. | [Review method](skills/delivery-approach-review/references/history.md) |
 | [vet-agent-skill](skills/vet-agent-skill/SKILL.md) | Reviews a third-party agent skill for security risks before you install it. Read-only: it never runs the skill under review. | [How to vet an AI agent skill before you install it](https://reinvently.co.uk/blog/how-to-vet-ai-agent-skill/) |
 
 ## Install
@@ -16,7 +17,7 @@ git clone --depth 1 https://github.com/Reinvently-ai/reinvently-skills.git
 git -C reinvently-skills rev-parse HEAD
 ```
 
-Choose `app-healthcheck` or `vet-agent-skill`. Set the destination for your agent before copying.
+Set `skill` to the folder name from the table and choose the destination for your agent.
 
 ```bash
 skill=app-healthcheck
@@ -57,6 +58,18 @@ If you decline or cannot respond, the bundled review continues. Unattended repor
 ### Recurring reviews
 
 For weekly reviews, keep dated reports privately and supply the previous report with the same scope and test settings. The skill returns its report inline unless asked to save it. See [licence and attribution](skills/app-healthcheck/LICENSE).
+
+## delivery-approach-review
+
+Ask the agent to follow changes across two releases or comparable periods on the same branch. In Claude Code use `/delivery-approach-review`.
+
+```text
+$delivery-approach-review Compare the last two releases. What guided implementation and what was verified?
+$delivery-approach-review Did our team shift from exploration towards spec-driven delivery?
+$delivery-approach-review Use the attached effort and acceptance records to compare planned batches with separate delivery.
+```
+
+Git can show when a test appeared. A linked run can show whether it passed. Supply dated ticket revisions, reviews and CI results when available. The review ends with one workflow experiment. The [efficiency comparison](skills/delivery-approach-review/references/efficiency.md) requires recorded team effort to rate stable outcomes per hour.
 
 ## vet-agent-skill
 
