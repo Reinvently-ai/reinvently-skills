@@ -26,6 +26,27 @@ Build an inventory with stable ID, integration date, type (feature, incident, ma
 
 Review all eligible changes when practical. Otherwise publish the dated inventory by type and period, exclusions with reasons and reviewed/eligible counts and percentages. Set the same sample cap per type per period before reading results. Sort by date then ID. For n eligible and k = min(cap, n), take zero-based positions floor((i + 0.5) × n / k) for i from 0 through k − 1. Skip empty strata. Compare like types, risk, area and size. Keep unknowns in the sample.
 
+## Issue and specification review
+
+Use authorised read-only sources within the [local evidence boundary](evidence.md). Do not require agent sessions. For each feature look for both source types.
+
+- GitHub issues and PRs. Follow closing references, linked work items, branch numbers and review discussions. Search open and closed items by feature terms, including issues created before the reporting period. Check the actual body revision, dated comments, acceptance examples and checklist history. If an edited body lacks earlier revisions, date only the content you can establish. An issue creation date alone cannot date its current requirements. Report unavailable, incomplete or empty search results separately.
+- Repository history. Search historic trees and file contents for specifications, requirements, stories, design decisions, API contracts and acceptance tests. Include renamed or deleted files and versions preceding the reporting window. Check the version reachable before the first implementation, including earlier work on topic branches. Separate broad architecture guidance, technical constraints, release notes and retrospective documentation from functional specifications.
+
+Record the expected observable result, earliest substantiated revision, first implementation and evidence linking them. Compare each criterion with actual code, tests or review decisions. Keep the timing table below independent of the delivery assessment. A schema constraint alone is a technical check. Count it as functional intent only when an associated requirement explains the expected behaviour.
+
+Assign one delivery evidence finding per feature.
+
+| Finding | Minimum evidence |
+|---|---|
+| Confirmed spec-driven | Prior concrete functional criteria and direct evidence they directed implementation, such as a dated work instruction referencing the criteria followed by a matching change, or a documented implementation decision applying those criteria. |
+| Likely spec-driven | Prior criteria with distinctive matching behaviour and a corroborating link such as a linked PR with corresponding acceptance tests. Direct evidence of direction is missing. |
+| Prior criteria only | Relevant prior functional expectations exist but their use is unclear. |
+| Confirmed no prior criteria | A contemporaneous record explicitly establishes that implementation began without agreed criteria. |
+| Unresolved | Timing or relevance is uncertain, only technical constraints exist, or evidence appears alongside or after code. |
+
+Show confirmed / all reviewed and separately (confirmed + likely) / all reviewed. Count each feature once across overlapping sources. Never infer a project-wide method from file presence, generic issue links or one example. A later spec can guide a subsequent stage without changing the original classification. Assess shared planning independently, even when a single issue lists several features.
+
 ## Build a trace for each change
 
 Use `git show HASH:path`, parent diffs and path history alongside available issue edits, PR revisions, designs, review notes, agent sessions and CI logs. Record dates and immutable links or hash, path and line range. Paraphrase the concrete input, expected outcome and matching implementation. Date a requirement from the first revision containing that behaviour. Ticket creation, broad titles and today's text alone cannot backdate it.

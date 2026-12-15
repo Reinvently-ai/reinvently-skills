@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>@@title@@ · Reinvently</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#162d31;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1160px,92%);margin:auto}nav,.row,.tools,.key{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid #bcc9c5}nav strong{letter-spacing:-1px;font-size:22px}a{color:#116358;font-weight:600;text-underline-offset:4px}
+header{padding:38px 0 24px}h1,h2,h3{line-height:1.15;letter-spacing:-.04em;margin:0}h1{font-size:clamp(34px,5vw,62px);margin:12px 0}
+small,label,.eyebrow{font-weight:650;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#45645f}
+select{border:1px solid #acbfba;background:white;color:#162d31;padding:9px;font:14px system-ui;border-radius:6px;max-width:100%}
+.stats,.charts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stats{background:#132f32;color:white;padding:24px;border-radius:12px}.stats small{color:#b8d9cc}.stats b{display:block;font-size:clamp(24px,3vw,38px);letter-spacing:-.04em}
+.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,article{background:#fff;border:1px solid #dfe5df;border-radius:12px;padding:22px}
+h2{font-size:26px}h3{font-size:21px}.key{justify-content:flex-start;margin-top:16px;font-size:14px}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.scroll{overflow:auto}.bars{display:flex;min-width:100%;width:max-content;gap:8px;background:repeating-linear-gradient(to top,#e7ece9 0 1px,transparent 1px 48px);margin-top:40px;height:192px}
+.col{flex:1;min-width:52px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:12px;position:relative}
+.col b{position:absolute;left:0;right:0;bottom:100%}.stack{position:relative;width:70%;max-width:64px;margin:0 auto;display:flex;flex-direction:column-reverse}.seg{border-top:1px solid white}
+.col span{position:absolute;top:calc(100% + 8px);width:100%;white-space:nowrap}.plot{padding-bottom:40px}.muted,footer{color:#506663;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{border-bottom:1px solid #dce5e1;padding:11px;vertical-align:top;min-width:95px}th{background:#eef4f0;font-size:13px}
+td:first-child{font-weight:600;min-width:140px}tfoot{font-weight:bold;background:#eef4f0}#weekly{margin:20px 0}#weekly table{text-align:right;white-space:nowrap}#weekly tr>:first-child{text-align:left}
+article{margin:32px 0;padding:clamp(18px,4vw,52px)}article h2{margin:1.6em 0 .7em;padding-top:24px;border-top:1px solid #dce5e1}article h2:first-of-type{margin-top:.3em;border:none}article h3{margin-top:28px}
+article p{max-width:85ch;overflow-wrap:anywhere}code{font-size:.88em;background:#eff3ee;padding:2px 4px;overflow-wrap:anywhere}footer{margin:25px 0}
+@media(max-width:880px){.charts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}}
+@media print{body{background:white;font-size:11pt}.tools,nav a{display:none}.scroll{overflow:visible}.charts{grid-template-columns:1fr}.panel,tr{break-inside:avoid}*{print-color-adjust:exact}td,th{font-size:9pt;min-width:0;padding:4px}.bars{width:100%}.col{min-width:0}}
+header{padding:22px 0 10px}h1{font-size:clamp(30px,4vw,44px);margin:5px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0 14px}
+.tabs a,button{border:0;border-radius:7px;padding:9px 15px;color:#31514d;font:600 15px system-ui;text-decoration:none;background:transparent;cursor:pointer}
+.tabs a:hover,button:hover{background:#dcebe4}.tabs a[aria-current]{background:#115c54;color:white}
+.page{margin:8px 0 24px;scroll-margin-top:15px}article.page{padding:clamp(18px,3vw,36px)}
+article.page h2:first-of-type{padding-top:4px}#overview .eyebrow{display:none}
+#overview h2:first-of-type{font-size:clamp(24px,3vw,34px);margin:0 0 10px}
+#overview p:first-of-type{font-size:18px;margin:0;max-width:90ch}
+.headlines{grid-template-columns:repeat(5,1fr);gap:0;padding:22px 8px}
+.headlines>div{padding:0 17px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.headlines>div+div{border-left:1px solid #42605d}
+.headlines small{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
+.headlines b{font-size:clamp(27px,3vw,38px);line-height:1.3;margin-bottom:4px}
+#overview td{padding:9px 12px}#overview h2:not(:first-of-type){margin-top:22px}
+#overview tr:hover td{background:#f4f8f5}
+.rounds{display:inline-block;background:var(--tone);height:9px;border-radius:4px;margin-left:12px;vertical-align:middle}
+@media(max-width:800px){.headlines{grid-template-columns:repeat(2,1fr);gap:15px}.headlines>div+div{border:none}.tabs a{padding:7px 9px;font-size:14px}.headlines small{font-size:13px}}
+@media print{.page[hidden]{display:block!important}.page{break-before:page}#overview{break-before:auto}.tabs,nav button{display:none}.headlines{grid-template-columns:repeat(5,1fr)}.headlines small{font-size:10px}.headlines>div{padding:5px}table{table-layout:fixed;overflow-wrap:anywhere}td:first-child{min-width:0}tr,h2,h3{break-inside:avoid}}
+#overview .guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.guide section{display:flex;flex-direction:column;background:#f3f7f4;border-radius:12px;padding:20px;break-inside:avoid}
+.guide h3{margin:0;font-size:20px}
+#overview .guide p:first-of-type{font-size:15px;margin:12px 0 18px}
+.guide p:last-child{color:#435e59;font-size:14px;margin:auto 0 0;border-top:1px solid #ceded6;padding-top:12px}
+@media(max-width:850px){#overview .guide{grid-template-columns:1fr}}
+</style>
+<nav><strong>Reinvently<span style="color:#008777">.</span></strong><button onclick="window.print()">Print all / PDF</button></nav>
+<main><header><div class="eyebrow">Private delivery review &nbsp; / &nbsp; @@dates@@</div>
+<h1>@@title@@</h1>
+</header>
+<div class="tabs" role="navigation" aria-label="Review sections">@@tabs@@<a href="#activity">Developer activity</a></div>
+@@review@@
+<section class="page" id="activity">
+<div class="row"><span>Weekly Git activity and estimated effort</span><div class="tools"><label for="person">Developer</label><select id="person"><option value="-1">Whole team</option></select><label for="model">Estimate</label><select id="model"></select></div></div>
+<section id="stats" class="stats" aria-live="polite"></section>
+<div id="key" class="key"></div>
+<div class="charts"><section class="panel"><h3>Commits per week</h3><div class="muted">Non-merge commits by author</div><div class="scroll plot" id="commits"></div></section>
+<section class="panel"><h3>Estimated hours per week</h3><div class="muted">Git session model · Low confidence</div><div class="scroll plot" id="hours"></div></section></div>
+<p class="muted">Weeks start Monday in UTC. * Partial week. Filters affect the weekly figures only. The delivery analysis covers the full review period.</p>
+<section id="weekly" class="panel"><h2>Weekly figures</h2><div class="scroll" id="grid"></div><p id="insight"></p></section>
+<details class="panel"><summary>How the estimates work</summary>
+<p>Each author’s commits form a session until the gap exceeds the selected threshold. Each session adds the selected allowance to its first week, plus the time between commits split at week boundaries. Single commits receive only the allowance.</p>
+<p>Hours can include breaks and unattended processing, and miss planning or review without commits. Zero means no activity observed in this model. The scenario range measures sensitivity to assumptions. Actual hours may fall outside it. Commit volume does not measure developer performance.</p>
+<p>Mailmap identities · @@exclusions@@ · No merges. Human authors who credit AI are included. Weekly totals use unrounded figures.</p></details>
+</section>
+<footer>Reinvently · Private local report &nbsp; · &nbsp; <a href="#">Back to top ↑</a></footer></main>
+<script>
+const pages=[...document.querySelectorAll('.page')],links=[...document.querySelectorAll('.tabs a')];
+function route(){
+ const chosen=links.find(a=>a.hash===location.hash)||links[0];
+ pages.forEach(page=>page.hidden=page.id!==chosen.hash.slice(1));
+ links.forEach(a=>{if(a===chosen)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+for(const table of document.querySelectorAll('#overview table')){
+ if(table.querySelectorAll('th')[1]?.textContent!=='Correction cycles')continue;
+ const cells=[...table.querySelectorAll('td:nth-child(2)')];
+ const max=Math.max(1,...cells.map(c=>Number(c.textContent)||0));
+ for(const cell of cells){
+  const n=Number(cell.textContent);if(!Number.isFinite(n)||n<0)continue;
+  const mark=document.createElement('span');mark.className='rounds';
+  mark.style.width=(n?90*n/max:9)+'px';
+  mark.style.setProperty('--tone',n>=3?'#bd5143':n===2?'#d17a21':n===1?'#c6a329':'#087f73');
+  cell.append(mark);
+ }
+}
+
+const {weeks,people,scenarios}=@@data@@;
+const el=id=>document.getElementById(id),sum=a=>a.reduce((s,v)=>s+v,0),fmt=n=>n.toFixed(1);
+function add(parent,tag,text,cls){let x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;parent.append(x);return x}
+people.forEach((p,i)=>{p.color=['#087f73','#e89143','#5a65b9','#b34b76'][i]||'hsl('+i*137.5+' 48% 45%)';el('person').add(new Option(p.name,i))});
+scenarios.forEach(([g,a],i)=>el('model').add(new Option(['Short','Central','Long','Upper'][i]+' · '+g+' / '+a+' min',i)));el('model').value='1';
+function draw(){
+ const m=+el('model').value,who=+el('person').value,P=who<0?people:[people[who]];
+ const val=(p,i,h)=>h?p.models[m].hours[i]:p.commits[i];
+ const totals=h=>weeks.map((w,i)=>sum(P.map(p=>val(p,i,h))));
+ const C=totals(false),H=totals(true),range=scenarios.map((_,j)=>sum(P.map(p=>sum(p.models[j].hours))));
+ for(const id of ['stats','key','grid','commits','hours'])el(id).replaceChildren();
+ for(const [label,v] of [['Commits',sum(C)],['Estimated hours',fmt(sum(H))],['Sessions',sum(P.map(p=>p.models[m].sessions))],['Scenario range · h',fmt(Math.min(...range))+'–'+fmt(Math.max(...range))]]){
+ const box=add(el('stats'),'div');add(box,'small',label);add(box,'b',v)}
+ for(const p of P){const k=add(el('key'),'span');add(k,'i',undefined,'dot').style.background=p.color;k.append(p.name+' · '+sum(p.commits)+' commits · '+fmt(sum(p.models[m].hours))+' h')}
+ for(const h of [false,true]){
+ const series=h?H:C,max=Math.max(...series,1),bars=add(el(h?'hours':'commits'),'div',undefined,'bars');
+ weeks.forEach((w,i)=>{const col=add(bars,'div',undefined,'col'),stack=add(col,'div',undefined,'stack');stack.style.height=100*series[i]/max+'%';
+ add(stack,'b',h?fmt(series[i]):series[i]);
+ for(const p of P){const n=val(p,i,h);if(!n)continue;const bar=add(stack,'div',undefined,'seg');bar.style.height=100*n/series[i]+'%';bar.style.background=p.color;bar.title=p.name+' · '+w.label+' · '+(h?fmt(n)+' h':n+' commits')}
+ add(col,'span',w.label+(w.partial?'*':''))})}
+ const t=add(el('grid'),'table'),head=add(add(t,'thead'),'tr'),body=add(t,'tbody');
+ add(head,'th','Week of');for(const p of P){add(head,'th',p.name+' · commits');add(head,'th','Est. h')}
+ if(P.length>1){add(head,'th','Team commits');add(head,'th','Team est. h')}
+ function row(parent,label,i){let tr=add(parent,'tr');add(tr,'td',label);for(const p of P){add(tr,'td',i<0?sum(p.commits):p.commits[i]);add(tr,'td',fmt(i<0?sum(p.models[m].hours):p.models[m].hours[i]))}
+ if(P.length>1){add(tr,'td',i<0?sum(C):C[i]);add(tr,'td',fmt(i<0?sum(H):H[i]))}}
+ weeks.forEach((w,i)=>row(body,w.label+(w.partial?'*':''),i));row(add(t,'tfoot'),'Total',-1);
+ const full=weeks.map((w,i)=>i).filter(i=>!weeks[i].partial);
+ const peak=a=>full.reduce((x,y)=>a[x]>=a[y]?x:y);
+ el('insight').textContent=full.length?'Among complete weeks, commits peaked at '+C[peak(C)]+' in the week of '+weeks[peak(C)].label+'. Estimated hours peaked at '+fmt(H[peak(H)])+' in the week of '+weeks[peak(H)].label+'.':'Only partial weeks are available.';
+}
+el('person').onchange=el('model').onchange=draw;draw();
+</script></html>
