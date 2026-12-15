@@ -1,5 +1,5 @@
 ---
-name: delivery-approach-review
+name: rtly-delivery-approach-review
 description: Assess rework per feature and specification-first batching from Git history, GitHub issues, repository specifications, local AI agent sessions and effort or usage records. Use for delivery trends, prompting, retries, AI attribution, human intervention, recorded hours, weekly developer commits, HTML charts, Git-based effort estimates, costs, ROI and privacy-preserving metrics exports.
 license: MIT
 ---

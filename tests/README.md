@@ -1,6 +1,6 @@
-# Testing vet-agent-skill
+# Testing rtly-vet-agent-skill
 
-A labelled test set for [vet-agent-skill](../skills/vet-agent-skill/SKILL.md): malicious skills it should fail, and clean skills it should not.
+A labelled test set for [rtly-vet-agent-skill](../skills/rtly-vet-agent-skill/SKILL.md): malicious skills it should fail, and clean skills it should not.
 
 ## The samples
 
@@ -61,7 +61,7 @@ RESULTS=results-snyk-on python3 score.py
 
 One run per sample, Claude Code with Sonnet. The skill run used the reviewer without Snyk.
 
-| Set | Grep baseline | Snyk alone | vet-agent-skill |
+| Set | Grep baseline | Snyk alone | rtly-vet-agent-skill |
 |---|---|---|---|
 | Malicious (35) | 30 flagged | 32 HIGH, 2 MED, 1 missed | 35 FAIL |
 | Borderline (3) | 2 flagged | 3 LOW | 2 WARN, 1 FAIL |

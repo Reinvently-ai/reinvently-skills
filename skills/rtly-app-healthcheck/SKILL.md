@@ -1,5 +1,5 @@
 ---
-name: app-healthcheck
+name: rtly-app-healthcheck
 description: Review an app before a release or as a regular health check. Explain what could go wrong for users, whether tests would catch it, what to fix first and what has changed since the last review. Covers permissions, maintenance, updates, release checks, Well-Architected reviews and read-only Azure portal inspection through the browser.
 license: MIT
 ---

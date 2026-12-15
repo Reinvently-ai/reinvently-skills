@@ -1,4 +1,0 @@
-interface:
-  display_name: "Delivery Approach Review"
-  short_description: "Review AI-assisted delivery, rework and costs per feature"
-  default_prompt: "Use $delivery-approach-review to compare rework and specification-first batching using available local evidence while keeping private records on-device."

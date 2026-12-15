@@ -1,5 +1,5 @@
 ---
-name: vet-agent-skill
+name: rtly-vet-agent-skill
 description: Review a third-party agent skill for security risks before it is installed. Use when asked whether a skill is safe, before installing a skill from a marketplace, GitHub or a colleague, or when given a skill folder, SKILL.md or repository URL to check. Read-only; it never runs the skill under review.
 ---
 

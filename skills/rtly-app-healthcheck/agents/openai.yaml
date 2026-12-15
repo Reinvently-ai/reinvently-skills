@@ -1,4 +1,4 @@
 interface:
   display_name: "Application Health Check"
   short_description: "See what could go wrong for users and what to fix first"
-  default_prompt: "Use $app-healthcheck to explain what’s working, what could affect users and what we should fix first."
+  default_prompt: "Use $rtly-app-healthcheck to explain what’s working, what could affect users and what we should fix first."
