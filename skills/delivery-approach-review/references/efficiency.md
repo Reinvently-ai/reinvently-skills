@@ -11,18 +11,32 @@ Group comparable work by size, risk and area. Within each group assign each outc
 | Prior concrete acceptance criteria | Separate implementation and review | Planned batch |
 |---|---|---|
 | Confirmed absent | A · baseline | B · batching alone |
-| Present | C · spec alone | D · spec and batching |
+| Confirmed spec-driven | C · spec alone | D · spec and batching |
 
-A batch needs at least two related outcomes deliberately planned for one implementation and review cycle. Record cycle ID and planned size. Bulk merges alone prove nothing about planning. Include concrete examples agreed in chat. Missing documents cannot establish absence. Record unknown spec or delivery mode separately, including their outcomes and effort. Distinguish deliberate absence of prior criteria from unknown timing. Neither implies poor engineering.
+Use the [delivery evidence findings](history.md#issue-and-specification-review). Keep likely and prior-only cases out of the primary A–D comparison. With independent evidence of delivery mode, show a separate sensitivity analysis including likely cases. A batch needs at least two related outcomes deliberately planned for one implementation and review cycle. Record cycle ID and planned size. Bulk merges alone prove nothing about planning. Include concrete examples agreed in chat. Missing documents cannot establish absence. Record unknown spec or delivery mode separately, including their outcomes and effort. Distinguish deliberate absence of prior criteria from unknown timing. Neither implies poor engineering.
 
 ## Collect two linked records
 
 1. **Outcome** — ID, group, approach, cycle, request date, dated criteria, first implementation, first review result, acceptance date, status at follow-up, correction dates and evidence, serious regressions, delivery target and linked sources.
 2. **Effort** — cycle, outcome where attributable, activity, active person-minutes, source, prompt turns and model charges where available. Record currency and labour rates if known. Count a shared task once per contributor across the cycle. Deduplicate overlapping time logs and sessions. Do not multiply a shared cost by outcome count.
 
-Use time records for human effort and linked agent sessions for prompt turns and charges. Count simultaneous work by different people separately. Report outcomes with time records, linked sessions, complete costs and known follow-up over planned outcomes per approach. Distinguish recorded zeros from missing data. Never derive effort from commit dates, message counts, session duration or gaps. With transcripts alone report prompt counts and leave time savings unknown.
+Use time records for human effort and linked agent sessions for prompt turns and charges. Count simultaneous work by different people separately. Report outcomes with time records, linked sessions, complete costs and known follow-up over planned outcomes per approach. Distinguish recorded zeros from missing data. Never use commit dates, message counts, session duration or gaps as recorded effort. The separate Git session estimate below models a team-wide scenario only. With transcripts alone report prompt counts and leave time savings unknown.
 
 Assign each active minute once. Keep separate totals for planning and setup, writing or reviewing acceptance examples, initial implementation prompts, corrective prompts for missed requirements, prompts requesting new scope, other implementation, review, verification and repairs. Twenty minutes drafting criteria in chat belong entirely to specification. Split mixed activities only with evidence. Separate unattended agent runtime. If the total is reliable but the split is unknown, rate total effort and leave affected activity comparisons unknown.
+
+## Git session estimate
+
+Run the bundled Python 3 helper locally from the project checkout. Substitute the skill directory and the resolved exclusive start and inclusive end revisions. For calendar reviews pass the same UTC boundaries using --since YYYY-MM-DD and --until YYYY-MM-DD (exclusive end). Use a single tip instead of a range when filtering its entire history by date.
+
+    python3 /path/to/delivery-approach-review/scripts/estimate_hours.py START..END
+
+Use all reachable non-merge commits in scope, including merged branch work. Group by mailmap-normalised author email, then sort by author time. Exclude known automated authors. Add project-specific bot identities with repeated --exclude-author arguments locally. Retain humans who credit an AI co-author. Report missing identities, shallow history, shared accounts or rewritten dates when relevant.
+
+For each author, start a session at the first commit and after each gap strictly greater than the threshold. Sum the elapsed span of each session plus one allowance for work before its first commit. A singleton contributes only its allowance. Divide pooled seconds by 3,600. Apply identical settings across periods and disclose truncated sessions at boundaries.
+
+Label the result **Estimated team person-hours from Git (low confidence)**. Show all four gap/allowance scenarios in minutes (30/15, 60/30 central, 120/30, 120/60). The spread shows sensitivity to assumptions. Actual hours may lie outside it. Gaps may include waiting, unrelated work and unattended AI execution. Git misses planning, reviews and work without commits. If no eligible commits remain, report unknown.
+
+Keep estimates separate from recorded totals. Never add them to partial logs, divide them across features, infer repair or AI runtime, or use them for the labour index, cost, ROI or exported person_minutes. Report AI runtime separately only from linked execution telemetry.
 
 ## Total team hours per feature
 
