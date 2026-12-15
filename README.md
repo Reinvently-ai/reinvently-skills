@@ -4,9 +4,9 @@ Agent skills published alongside [Reinvently](https://reinvently.co.uk) research
 
 | Skill | What it does | Write-up |
 |---|---|---|
-| [app-healthcheck](skills/app-healthcheck/SKILL.md) | Shows what could go wrong for users, whether your checks would catch it and what to fix first. | [Assessment criteria](skills/app-healthcheck/references/assessment-criteria.md) |
-| [delivery-approach-review](skills/delivery-approach-review/SKILL.md) | Traces repeated work per feature and checks whether specification-first batching appears to reduce it. | [Workflow ratings](skills/delivery-approach-review/references/workflow.md) |
-| [vet-agent-skill](skills/vet-agent-skill/SKILL.md) | Reviews a third-party agent skill for security risks before you install it. Read-only: it never runs the skill under review. | [How to vet an AI agent skill before you install it](https://reinvently.co.uk/blog/how-to-vet-ai-agent-skill/) |
+| [rtly-app-healthcheck](skills/rtly-app-healthcheck/SKILL.md) | Shows what could go wrong for users, whether your checks would catch it and what to fix first. | [Assessment criteria](skills/rtly-app-healthcheck/references/assessment-criteria.md) |
+| [rtly-delivery-approach-review](skills/rtly-delivery-approach-review/SKILL.md) | Traces repeated work per feature and checks whether specification-first batching appears to reduce it. | [Workflow ratings](skills/rtly-delivery-approach-review/references/workflow.md) |
+| [rtly-vet-agent-skill](skills/rtly-vet-agent-skill/SKILL.md) | Reviews a third-party agent skill for security risks before you install it. Read-only: it never runs the skill under review. | [How to vet an AI agent skill before you install it](https://reinvently.co.uk/blog/how-to-vet-ai-agent-skill/) |
 
 ## Install
 
@@ -20,7 +20,7 @@ git -C reinvently-skills rev-parse HEAD
 Set `skill` to the folder name from the table and choose the destination for your agent.
 
 ```bash
-skill=app-healthcheck
+skill=rtly-app-healthcheck
 dest="$HOME/.agents/skills"  # Codex
 # dest="$HOME/.claude/skills"  # Uncomment for Claude Code
 mkdir -p "$dest"
@@ -29,7 +29,7 @@ cp -R "reinvently-skills/skills/$skill" "$dest/"
 
 For other Agent Skills clients, copy the whole folder into the client's skills directory. Review the diff before updating.
 
-## app-healthcheck
+## rtly-app-healthcheck
 
 Use this when you’re deciding whether to release an update or where to spend time improving the app. The report starts with what’s working, what could affect users and what the team should do first.
 
@@ -47,14 +47,14 @@ The report uses **red** for serious risks, **amber** for issues that need attent
 
 ### Try it
 
-Open the app’s project folder. In Claude Code, use `/app-healthcheck` in place of `$app-healthcheck`.
+Open the app’s project folder. In Claude Code, use `/rtly-app-healthcheck` in place of `$rtly-app-healthcheck`.
 
 ```text
-$app-healthcheck What should we fix before the next release?
-$app-healthcheck Would our tests catch a customer seeing someone else’s order?
-$app-healthcheck What has improved since the report in reports/previous.md?
-$app-healthcheck Inspect our Azure infrastructure in the portal as part of the review.
-$app-healthcheck Work offline. Read the files without running the app or its tests.
+$rtly-app-healthcheck What should we fix before the next release?
+$rtly-app-healthcheck Would our tests catch a customer seeing someone else’s order?
+$rtly-app-healthcheck What has improved since the report in reports/previous.md?
+$rtly-app-healthcheck Inspect our Azure infrastructure in the portal as part of the review.
+$rtly-app-healthcheck Work offline. Read the files without running the app or its tests.
 ```
 
 A full review can run the app’s tests in a separate copy. It leaves your project unchanged. If you don’t trust the code, use the last example. For regular reviews, keep a private copy of each report and ask the agent to compare the same parts of the app next time.
@@ -65,11 +65,11 @@ For Azure workloads, the agent opens the Azure portal in a browser and inspects 
 
 The built-in checks work offline without access to your cloud account. When online, the agent can look for useful checks in [GitHub’s Awesome Copilot collection](https://github.com/github/awesome-copilot/tree/main/skills). It does not send your app’s details in catalogue queries and asks before using any extra skill. If you decline or don’t respond, the review continues.
 
-See [how the checks work](skills/app-healthcheck/references/assessment-criteria.md), the [report template](skills/app-healthcheck/references/report-template.md) and [licence and attribution](skills/app-healthcheck/LICENSE).
+See [how the checks work](skills/rtly-app-healthcheck/references/assessment-criteria.md), the [report template](skills/rtly-app-healthcheck/references/report-template.md) and [licence and attribution](skills/rtly-app-healthcheck/LICENSE).
 
-## delivery-approach-review
+## rtly-delivery-approach-review
 
-The review shows what the team had to redo for each feature and how often. It compares related features planned and reviewed together against comparable work delivered separately, with and without prior acceptance examples. In Claude Code use `/delivery-approach-review`.
+The review shows what the team had to redo for each feature and how often. It compares related features planned and reviewed together against comparable work delivered separately, with and without prior acceptance examples. In Claude Code use `/rtly-delivery-approach-review`.
 
 | Evidence level | Local sources | What the review can establish |
 |---|---|---|
@@ -91,14 +91,14 @@ The review shows what the team had to redo for each feature and how often. It co
 
 ### How to supply the evidence
 
-**Using a hosted agent?** Follow the [local evidence guide](skills/delivery-approach-review/references/evidence.md). A terminal on your machine can still send file contents to a hosted model. Prepare the [optional Python 3 export](skills/delivery-approach-review/references/export.md) on-device from coded counts. The exporter accepts one JSON object per delivery cycle. It cannot read raw conversations, timesheets or invoices directly. It emits ranges for groups of at least five delivery cycles, so it cannot reproduce exact per-feature figures. Review the file before sharing because small teams can still be recognisable.
+**Using a hosted agent?** Follow the [local evidence guide](skills/rtly-delivery-approach-review/references/evidence.md). A terminal on your machine can still send file contents to a hosted model. Prepare the [optional Python 3 export](skills/rtly-delivery-approach-review/references/export.md) on-device from coded counts. The exporter accepts one JSON object per delivery cycle. It cannot read raw conversations, timesheets or invoices directly. It emits ranges for groups of at least five delivery cycles, so it cannot reproduce exact per-feature figures. Review the file before sharing because small teams can still be recognisable.
 
 1. **Choose the project and period.** Name the integration branch and release tags or dates. Include records from planning before the first commit through the follow-up window, normally 14 days after integration. A shallow clone or squash merge can hide earlier work.
 2. **Link records across sources.** Use one local feature ID per independently acceptable outcome. Map it to the issue, PR or commit, the relevant session or turns, time entries and billing request IDs. Dates alone are insufficient. For shared work, record the batch ID and allocation. Without a documented split, shared hours and costs stay at batch level.
 3. **Point an on-device agent at the selected files.** The paths below are illustrative. Use the exports you actually have. The review can use each source independently. Keep raw sessions, code, billing records and the linking file private.
 
 ```text
-$delivery-approach-review Compare v1.0..v1.1 with v1.1..v1.2 on main.
+$rtly-delivery-approach-review Compare v1.0..v1.1 with v1.1..v1.2 on main.
 Use Git and the following local records.
   /private/review/feature-map.csv
   /private/review/sessions/
@@ -126,26 +126,26 @@ Use the initial implementation diff and subsequent changes on the integration br
 ### What additional evidence do comparisons need?
 
 - **Specification-first batching** requires a dated concrete example before coding and evidence that at least two related features were deliberately planned for one implementation and review cycle. A dated ticket revision or prior acceptance test can establish specification timing without a transcript. Compare similar features delivered separately and in batches. A bulk merge alone cannot establish the plan.
-- **Acceptance and efficiency** require a dated acceptance decision or documented acceptance rule with a matching result, plus follow-up records. Divide outcomes still accepted without a known unresolved regression after 14 days from acceptance by total team hours, including failed attempts and repairs. The [efficiency index](skills/delivery-approach-review/references/efficiency.md) also needs a comparable baseline with a positive rate.
+- **Acceptance and efficiency** require a dated acceptance decision or documented acceptance rule with a matching result, plus follow-up records. Divide outcomes still accepted without a known unresolved regression after 14 days from acceptance by total team hours, including failed attempts and repairs. The [efficiency index](skills/rtly-delivery-approach-review/references/efficiency.md) also needs a comparable baseline with a positive rate.
 - **Cost and ROI** require labour rates and attributable AI charges for total cost. ROI additionally needs a comparable baseline, a monetary value for the benefit and a positive incremental investment. Without those inputs the review leaves ROI unknown.
 
 ### Example requests
 
 ```text
-$delivery-approach-review
-$delivery-approach-review Did agreeing examples before batching features reduce repeated work?
-$delivery-approach-review Compare repair prompts with actual corrections using the selected local sessions.
-$delivery-approach-review Export grouped metrics locally for review. Do not share the file.
-$delivery-approach-review Use our work logs to show total team hours per feature and how much went to corrections.
-$delivery-approach-review How has our workflow changed over the last six months? Where could we improve?
-$delivery-approach-review Compare the last three releases. Are we integrating changes faster without more rework?
-$delivery-approach-review Did our team shift from exploration towards spec-driven delivery?
-$delivery-approach-review Use the selected local effort and acceptance records to compare planned batches with separate delivery.
+$rtly-delivery-approach-review
+$rtly-delivery-approach-review Did agreeing examples before batching features reduce repeated work?
+$rtly-delivery-approach-review Compare repair prompts with actual corrections using the selected local sessions.
+$rtly-delivery-approach-review Export grouped metrics locally for review. Do not share the file.
+$rtly-delivery-approach-review Use our work logs to show total team hours per feature and how much went to corrections.
+$rtly-delivery-approach-review How has our workflow changed over the last six months? Where could we improve?
+$rtly-delivery-approach-review Compare the last three releases. Are we integrating changes faster without more rework?
+$rtly-delivery-approach-review Did our team shift from exploration towards spec-driven delivery?
+$rtly-delivery-approach-review Use the selected local effort and acceptance records to compare planned batches with separate delivery.
 ```
 
 The review ranks opportunities and proposes one measurable experiment.
 
-## vet-agent-skill
+## rtly-vet-agent-skill
 
 Ask your agent to check a skill folder, `SKILL.md` or repository URL before you install it. It clones the skill into a temporary directory, flags oversized files, runs [Snyk Agent Scan](https://github.com/snyk/agent-scan) on that copy if `SNYK_TOKEN` is set (one path only, never the whole machine), reads every instruction and script, lists every external URL, checks the publisher, and returns PASS, WARN or FAIL with the evidence for each finding.
 

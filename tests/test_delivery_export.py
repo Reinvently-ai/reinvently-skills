@@ -8,7 +8,7 @@ import unittest
 
 
 SCRIPT = (Path(__file__).resolve().parents[1] / "skills" /
-          "delivery-approach-review" / "scripts" / "export_metrics.py")
+          "rtly-delivery-approach-review" / "scripts" / "export_metrics.py")
 
 
 def export(rows):

@@ -28,7 +28,7 @@ Assign each active minute once. Keep separate totals for planning and setup, wri
 
 Run the bundled Python 3 helper locally from the project checkout. Substitute the skill directory and the resolved exclusive start and inclusive end revisions. For calendar reviews pass the same UTC boundaries using --since YYYY-MM-DD and --until YYYY-MM-DD (exclusive end). Use a single tip instead of a range when filtering its entire history by date.
 
-    python3 /path/to/delivery-approach-review/scripts/estimate_hours.py START..END
+    python3 /path/to/rtly-delivery-approach-review/scripts/estimate_hours.py START..END
 
 Use all reachable non-merge commits in scope, including merged branch work. Group by mailmap-normalised author email, then sort by author time. Exclude known automated authors. Add project-specific bot identities with repeated --exclude-author arguments locally. Retain humans who credit an AI co-author. Report missing identities, shallow history, shared accounts or rewritten dates when relevant.
 
