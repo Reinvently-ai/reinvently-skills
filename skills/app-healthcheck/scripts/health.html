@@ -52,6 +52,9 @@ article tr td:last-child{min-width:200px}article td{overflow-wrap:anywhere}
 .badges{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
 .pill[class*=" P"]{width:30px;margin-right:2px}
 article h3[id]{padding-top:24px;border-top:1px solid #dce5e1;margin-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:32px 0 -16px}.tabs button{background:#e4ebe6;color:#162d31;padding:11px 20px;border-radius:8px 8px 0 0}
+.tabs button[aria-selected=true]{background:#132f32;color:white}.shared{margin-top:48px}
+@media print{.tabs{display:none}.tabpanel[hidden]{display:block}}
 @media(max-width:520px){.category{flex-wrap:wrap}.stats{padding:16px}.stats small{letter-spacing:0}}
 </style>
 <nav><strong>Reinvently<span style="color:#008777">.</span></strong><div class="row"><a href="#review">Full review ↓</a><a href="#plan">Action plan ↓</a><button onclick="window.print()">Print / PDF</button></div></nav>
@@ -61,7 +64,15 @@ article h3[id]{padding-top:24px;border-top:1px solid #dce5e1;margin-bottom:10px}
 <div class="charts"><section class="panel"><h3>Ten areas at a glance</h3>@@categories@@</section>
 <section class="panel"><h3>@@chart_title@@</h3>@@bars@@<p class="muted">@@chart_note@@</p></section></div>
 <details class="panel"><summary>Jump to a section</summary>@@links@@</details>
+<div class="tabs" role="tablist" aria-label="Report views">@@tabs@@</div>
 <article id="review"><div class="eyebrow">Application review &nbsp; / &nbsp; @@scope@@</div>@@review@@</article>
 <footer>Reinvently · Private local report &nbsp; · &nbsp; <a href="#">Back to top ↑</a></footer></main>
-<script>const p=[...document.querySelectorAll('article h2')].find(h=>/improvement plan/i.test(h.textContent));document.querySelector('a[href="#plan"]').href=p?'#'+p.id:'#review';</script>
+<script>const p=[...document.querySelectorAll('article h2')].find(h=>/improvement plan/i.test(h.textContent));document.querySelector('a[href="#plan"]').href=p?'#'+p.id:'#review';
+const tabs=[...document.querySelectorAll('[role=tab]')],panels=[...document.querySelectorAll('.tabpanel')];
+function show(id){tabs.forEach(t=>t.setAttribute('aria-selected',t.getAttribute('aria-controls')===id));panels.forEach(p=>p.hidden=p.id!==id)}
+function reveal(){const e=document.getElementById(decodeURIComponent(location.hash.slice(1))),p=e&&e.closest('.tabpanel');if(p){show(p.id);e.scrollIntoView()}}
+tabs.forEach(t=>t.onclick=()=>show(t.getAttribute('aria-controls')));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(reveal)));
+addEventListener('hashchange',reveal);if(tabs.length){show(tabs[0].getAttribute('aria-controls'));reveal()}
+</script>
 </html>

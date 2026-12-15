@@ -1,6 +1,6 @@
 """Render a local, standalone application health review."""
 import argparse
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 import re
 
@@ -17,6 +17,34 @@ AREAS = (
     "9. Resilience and continuity",
     "10. Technology leadership",
 )
+
+
+TABS = (
+    ("areas", "Ten areas", ("What matters most", "Improvement plan", "Review by area",
+                            "How the evidence maps to the ten areas")),
+    ("engineering", "Tests and code risk", ("What the tests showed", "Code coverage risk",
+                                            "How the engineering evidence maps to the ten areas")),
+    ("architecture", "Well-Architected", ("How the app runs and recovers",)),
+)
+
+
+def tabbed(review):
+    """Group level-two sections into tabs. Unlisted sections stay visible below the tabs."""
+    first, *parts = re.split(r'(?=<h2 id="section-\d+">)', review)
+    groups = {key: [] for key, _, _ in TABS}
+    shared = []
+    for part in parts:
+        title = unescape(re.match(r"<h2[^>]*>(.*?)</h2>", part)[1])
+        key = next((k for k, _, names in TABS if title in names), None)
+        (groups[key] if key else shared).append(part)
+    groups["areas"].insert(0, first)
+    buttons, panels = [], []
+    for key, label, _ in TABS:
+        if not "".join(groups[key]).strip():
+            continue
+        buttons.append(f'<button role="tab" aria-controls="tab-{key}" aria-selected="false">{label}</button>')
+        panels.append(f'<section class="tabpanel" id="tab-{key}" role="tabpanel">{"".join(groups[key])}</section>')
+    return "".join(buttons), "".join(panels) + f'<section class="shared">{"".join(shared)}</section>'
 
 
 def inline(value):
@@ -122,8 +150,9 @@ def main():
         return f'<h2 id="section-{number}">{match[1]}</h2>'
     review = re.sub(r"<h2>(.*?)</h2>", heading, review)
     review = re.sub(r"<td>(Red|Amber|Green|Unknown)</td>", r'<td><span class="pill \1">\1</span></td>', review)
+    tabs, review = tabbed(review)
     values = {k: escape(v) for k,v in vars(args).items() if isinstance(v,str)}
-    values.update(stats="".join(stats), categories="".join(cards), bars="".join(chart), links="".join(links), review=review)
+    values.update(stats="".join(stats), categories="".join(cards), bars="".join(chart), links="".join(links), review=review, tabs=tabs)
     template = Path(__file__).with_name("health.html").read_text(encoding="utf-8")
     with Path(args.html).open("x", encoding="utf-8") as out:
         out.write(re.sub(r"@@(\w+)@@", lambda m: values[m[1]], template))

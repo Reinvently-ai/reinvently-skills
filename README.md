@@ -59,7 +59,7 @@ $app-healthcheck Work offline. Read the files without running the app or its tes
 
 A full review can run the app’s tests in a separate copy. It leaves your project unchanged. If you don’t trust the code, use the last example. For regular reviews, keep a private copy of each report and ask the agent to compare the same parts of the app next time.
 
-For Azure workloads, the agent can also try to inspect the deployed infrastructure in the Azure portal using browser automation. It asks for permission and agrees the account and resources first, uses read-only access and does not change settings or open secrets. You may need to sign in yourself. Offline and static reviews never access the portal.
+For Azure workloads, the agent opens the Azure portal in a browser and inspects the deployed infrastructure alongside the code review. You sign in yourself when prompted. It picks the subscription and resources from your infrastructure files, stays read-only and does not change settings or open secrets. Offline and static reviews never open the portal.
 
 ### Optional extra checks
 

@@ -35,6 +35,7 @@ Replace brackets with evidence. Use Unknown for unavailable values and give the 
 Use the ten headings below in order. Under **each** heading include the following five bullets. Give one plain-English conclusion first. Keep the same action numbers across areas. If an area does not apply, explain why. If evidence is missing, state what to request next.
 
 - **What we know and what we couldn’t check** [evidence, limits and effect on people]
+- **How the evidence lines up** [finding IDs and sources: repository, test run, Azure portal or records supplied; say whether each supports, partly supports or is missing for this area]
 - **Actions and priorities** [action IDs, priorities and next steps]
 - **Who is responsible** [accountable role and delivery support, or unconfirmed]
 - **How we’ll know it’s done** [specific test, decision or record required]
@@ -60,6 +61,13 @@ Use the ten headings below in order. Under **each** heading include the followin
 
 ### 10. Technology leadership
 
+## How the evidence maps to the ten areas
+
+Show which sources support each area. Use Yes, Partial, No or Not applicable in the source columns and give finding IDs. Say what evidence would move each area forward.
+
+| Area | Repository and tests | Azure portal | Records or people | Missing evidence |
+|---|---|---|---|---|
+
 ## Supporting evidence
 
 Keep the following technical tables and findings as supporting detail. Reference the relevant area numbers on each finding, with one primary area. Omit empty tables.
@@ -80,12 +88,26 @@ Use the requested baseline or latest earlier matching report. Compare like suite
 | Task | What the test checks | What happened | Runs automatically? |
 |---|---|---|---|
 
+## Code coverage risk
+
+[Explain where untested code puts users at risk, starting with the most important tasks. Separate measured reach from inferred reach and name what could not be measured. Rank by what the code does for users, not by percentage alone.]
+
+| Component and what it does for users | Measured reach | Code the tests never reach | Risk if it fails | Areas affected | Finding IDs |
+|---|---|---|---|---|---|
+
+## How the engineering evidence maps to the ten areas
+
+Cover coverage, test quality, access-control tests, maintainability, dependencies and CI/CD. Use High, Medium or Low confidence and give the reason.
+
+| Check | Result | Areas it informs | Finding IDs | Confidence and limits |
+|---|---|---|---|---|
+
 ## How the app runs and recovers
 
-[Explain how the team would notice a problem, protect information, restore service, keep the app responsive and control costs and resource use. Give one row per applicable Well-Architected pillar per workload. Use everyday labels and state what the settings promise versus what actually happened. Mark this section out of scope for unrelated focused reviews.]
+[Explain how the team would notice a problem, protect information, restore service, keep the app responsive and control costs and resource use. Give one row per applicable Well-Architected pillar per workload. Use everyday labels and state what the settings promise versus what actually happened. Mark this section out of scope for unrelated focused reviews. In the evidence column say whether each point comes from repository files, the Azure portal inspection or a document supplied, and whether it was observed, declared or inferred. Say plainly if the portal could not be opened, and why.]
 
-| Area | Status | What we know | What to check next |
-|---|---|---|---|
+| Area | Status | What we know | Evidence and source | Ten areas it informs | What to check next |
+|---|---|---|---|---|---|
 
 ## Findings and evidence
 
