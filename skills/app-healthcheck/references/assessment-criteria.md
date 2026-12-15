@@ -47,7 +47,7 @@ Identify workload boundaries, hosting model and environments from architecture d
 
 Use the [AWS six pillars](https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html) for AWS and the [Azure five pillars](https://learn.microsoft.com/en-us/azure/well-architected/pillars) for Azure. For other or unclear hosting use all six as a provider-neutral checklist. Assess mixed environments separately. These links are background reading. The checks work offline.
 
-| Pillar | What to check in local evidence |
+| Pillar | What to check in available evidence |
 |---|---|
 | Operational excellence | Trace a failed request to logs, metrics, alerts, ownership and a recovery runbook. Check release and rollback verification. |
 | Security | Review documented trust boundaries, workload identities, permission scope, secret references, data protection and audit evidence. Keep access-control test findings linked separately. |
@@ -56,9 +56,26 @@ Use the [AWS six pillars](https://docs.aws.amazon.com/wellarchitected/latest/sus
 | Cost optimisation | Check scaling limits, retention policies, idle resources, budgets and dated cost reports. Quantify savings only with usage and pricing evidence. |
 | Sustainability (AWS and provider-neutral) | Check unnecessary transfers, redundant processing, idle capacity and data lifecycle against useful work delivered. Avoid inferring emissions from configuration. |
 
-Use existing local validation results and safe project-native checks under the main execution rules. Never query cloud accounts, change infrastructure or generate load. Distinguish declared configuration from measured operation. Missing infrastructure files or telemetry leave those checks Unknown. For each material gap cite the relevant decision, describe its impact and recommend a verification step with any trade-off, such as availability versus cost.
+Use existing local validation results and safe project-native checks under the main execution rules. For Azure workloads, supplement these with the read-only [Azure portal inspection](../SKILL.md#azure-portal-inspection). For resources in scope, inspect relevant overview, configuration, service health, monitoring and cost summaries where available without opening sensitive data. Compare deployed settings with local declarations and note discrepancies. Never change infrastructure or generate load. Distinguish configuration and point-in-time health from measured operation and demonstrated recovery. Missing infrastructure files, portal access or telemetry leave the affected checks Unknown. For each material gap cite the relevant decision, describe its impact and recommend a verification step with any trade-off, such as availability versus cost.
 
-Apply the ratings below per pillar and across the workload. Use Red for any Red, otherwise Amber for any Amber, otherwise Unknown if any applicable pillar is Unknown, otherwise Green. Count each finding once even when it affects multiple pillars. Limit conclusions to repository evidence and avoid claims of certification.
+Apply the ratings below per pillar and across the workload. Use Red for any Red, otherwise Amber for any Amber, otherwise Unknown if any applicable pillar is Unknown, otherwise Green. Count each finding once even when it affects multiple pillars. Limit conclusions to the evidence inspected and avoid claims of certification.
+
+## Reporting areas
+
+Use these questions to place the tests, code review and architecture findings under the ten report headings. Keep each finding in its most relevant area and link shared actions from other affected areas.
+
+1. **Data protection and privacy.** What personal information is collected, shared or logged? What evidence covers permissions, minimisation, retention and use by outside providers?
+2. **Data residency.** Where are records, backups, logs and requests stored or processed? Distinguish account region from actual processing routes.
+3. **Clinical safety and classification.** Could a failure affect care decisions? Look for documented intended use, safety reviews, decisions by qualified people and tests of critical calculations. Explain when the app has no clinical use.
+4. **AI governance.** Who approves each AI workflow? Check examples, quality thresholds, human review, fallback decisions, cost and outcomes.
+5. **Cyber security.** Review access tests, dependency reports, credential management, incident exercises and independent assurance records.
+6. **Infrastructure, ownership and IP.** Who controls the accounts, code and rights to use it? Check environment separation, supported tools, licensing records and maintainability risks.
+7. **Deployment.** Can the team change the app safely? Include test coverage and quality, automated checks, build consistency, release approval and rollback evidence.
+8. **Records integrity.** Can people rely on the right record, see who changed it and recover earlier versions? Include validation, isolation, audit history and deletion tests.
+9. **Resilience and continuity.** How are failures detected? Review restoration exercises, agreed recovery targets, capacity, performance and the costs of resilience.
+10. **Technology leadership.** Who owns decisions, costs and unresolved risks? Check whether another person can operate the service, how decisions are tracked and how leaders review progress.
+
+Use the priority rules below for each area. A Green rating requires evidence for applicable questions beyond the repository when the conclusion depends on actual operations or management decisions. Report test and architecture ratings as supporting evidence, outside the ten-area totals. Compare earlier reports only where the underlying checks match.
 
 ## Priorities and ratings
 
